@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#7c3aed">
+  <meta name="description" content="28-day wall Pilates workout challenge with built-in timer and progress tracking">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Wall Pilates Challenge">
+  <title>Wall Pilates Challenge - 28 Days</title>
+  <link rel="manifest" href="data:application/json;base64,ewogICJuYW1lIjogIjI4IERheSBXYWxsIFBpbGF0ZXMgQ2hhbGxlbmdlIiwKICAic2hvcnRfbmFtZSI6ICJXYWxsIFBpbGF0ZXMiLAogICJkZXNjcmlwdGlvbiI6ICIyOC1kYXkgd2FsbCBQaWxhdGVzIHdvcmtvdXQgY2hhbGxlbmdlIHdpdGggYnVpbHQtaW4gdGltZXIgYW5kIHByb2dyZXNzIHRyYWNraW5nIiwKICAic3RhcnRfdXJsIjogIi8iLAogICJkaXNwbGF5IjogInN0YW5kYWxvbmUiLAogICJiYWNrZ3JvdW5kX2NvbG9yIjogIiNmZmZmZmYiLAogICJ0aGVtZV9jb2xvciI6ICIjN2MzYWVkIiwKICAiaWNvbnMiOiBbCiAgICB7CiAgICAgICJzcmMiOiAiZGF0YTppbWFnZS9zdmcreG1sLCUzQ3N2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScxOTInIGhlaWdodD0nMTkyJyB2aWV3Qm94PScwIDAgMTkyIDE5Mic+JTNDcmVjdCB3aWR0aD0nMTkyJyBoZWlnaHQ9JzE5MicgZmlsbD0nJTIzN2MzYWVkJy8+JTNDdGV4dCB4PScxNCcgeT0nMTM1JyBmb250LXNpemU9JzEyMCcgZm9udC1mYW1pbHk9J0FyaWFsLCBzYW5zLXNlcmlmJyBmaWxsPSclMjNmZmZmZmYnIGZvbnQtd2VpZ2h0PSdib2xkJz4yOCUzQy90ZXh0PiUzQy9zdmc+IiwKICAgICAgInNpemVzIjogIjE5MngxOTIiLAogICAgICAidHlwZSI6ICJpbWFnZS9zdmcreG1sIgogICAgfSwKICAgIHsKICAgICAgInNyYyI6ICJkYXRhOmltYWdlL3N2Zyt4bWwsJTNDc3ZnIHhtbG5zPSdodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2Zycgd2lkdGg9JzUxMicgaGVpZ2h0PSc1MTInIHZpZXdCb3g9JzAgMCA1MTIgNTEyJz4lM0NyZWN0IHdpZHRoPSc1MTInIGhlaWdodD0nNTEyJyBmaWxsPSclMjM3YzNhZWQnLz4lM0N0ZXh0IHg9JzQwJyB5PSczNzAnIGZvbnQtc2l6ZT0nMzQwJyBmb250LWZhbWlseT0nQXJpYWwsIHNhbnMtc2VyaWYnIGZpbGw9JyUyM2ZmZmZmZicgZm9udC13ZWlnaHQ9J2JvbGQnPjI4JTNDL3RleHQ+JTNDL3N2Zz4iLAogICAgICAic2l6ZXMiOiAiNTEyeDUxMiIsCiAgICAgICJ0eXBlIjogImltYWdlL3N2Zyt4bWwiCiAgICB9CiAgXQp9">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #faf5ff 0%, #fce7f3 100%);
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .install-banner {
+      background: #7c3aed;
+      color: white;
+      padding: 16px;
+      text-align: center;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      display: none;
+    }
+    .install-banner.show { display: block; }
+    .install-banner button {
+      background: white;
+      color: #7c3aed;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: bold;
+      margin-top: 10px;
+      cursor: pointer;
+    }
+    .premium-badge {
+      background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+      color: white;
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: bold;
+      display: inline-block;
+      margin-left: 8px;
+    }
+    .app-container { max-width: 800px; margin: 0 auto; }
+    .header { text-align: center; margin-bottom: 30px; }
+    .header h1 { font-size: 32px; font-weight: bold; color: #333; margin-bottom: 8px; }
+    .header p { color: #666; font-size: 16px; }
+    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-bottom: 30px; }
+    .stat-card {
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    .stat-icon { font-size: 32px; margin-bottom: 8px; }
+    .stat-value { font-size: 28px; font-weight: bold; color: #333; }
+    .stat-label { font-size: 12px; color: #666; margin-top: 4px; }
+    .calendar-section, .day-details, .workout-container {
+      background: white;
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    .calendar-section h2, .day-header h2 { font-size: 20px; font-weight: bold; margin-bottom: 15px; }
+    .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; }
+    .day-btn {
+      aspect-ratio: 1;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 16px;
+      background: #f0f0f0;
+      color: #333;
+      cursor: pointer;
+      transition: all 0.2s;
+      position: relative;
+    }
+    .day-btn.locked { opacity: 0.5; cursor: not-allowed; }
+    .day-btn.locked::after {
+      content: '🔒';
+      position: absolute;
+      bottom: 2px;
+      right: 2px;
+      font-size: 10px;
+    }
+    .day-btn.selected { background: #7c3aed; color: white; box-shadow: 0 0 0 2px #a78bfa; }
+    .day-btn.completed { background: #22c55e; color: white; }
+    .day-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+    .completed-badge {
+      background: #dcfce7;
+      color: #16a34a;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .exercise-preview, .exercise-list { margin-bottom: 20px; }
+    .preview-item, .exercise-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      background: #f9fafb;
+      border-radius: 8px;
+      margin-bottom: 8px;
+    }
+    .preview-number {
+      width: 32px;
+      height: 32px;
+      background: #7c3aed;
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      flex-shrink: 0;
+    }
+    .start-day-btn, .start-btn, .complete-btn {
+      width: 100%;
+      border: none;
+      padding: 16px;
+      border-radius: 12px;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .start-day-btn, .start-btn { background: #7c3aed; color: white; }
+    .start-day-btn.locked { background: #9ca3af; cursor: not-allowed; }
+    .complete-btn { background: #22c55e; color: white; margin-top: 10px; }
+    .workout-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+    .close-btn { background: none; border: none; font-size: 24px; color: #666; cursor: pointer; }
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: #e5e7eb;
+      border-radius: 4px;
+      overflow: hidden;
+      margin: 8px 0 30px;
+    }
+    .progress-fill { height: 100%; background: #7c3aed; transition: width 0.3s; }
+    .exercise-display { text-align: center; margin-bottom: 30px; }
+    .exercise-display h3 { font-size: 24px; font-weight: bold; margin-bottom: 20px; }
+    .timer { font-size: 64px; font-weight: bold; color: #7c3aed; margin: 20px 0; }
+    .exercise-item.current { background: #ede9fe; border: 2px solid #7c3aed; }
+    .exercise-item.completed { background: #dcfce7; }
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 20px;
+    }
+    .modal {
+      background: white;
+      border-radius: 16px;
+      padding: 32px;
+      max-width: 500px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .upgrade-card {
+      background: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%);
+      color: white;
+      padding: 24px;
+      border-radius: 16px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 12px rgba(124, 58, 237, 0.3);
+    }
+    .upgrade-btn {
+      background: white;
+      color: #7c3aed;
+      border: none;
+      padding: 16px 32px;
+      border-radius: 12px;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 16px;
+    }
+    .price {
+      font-size: 36px;
+      font-weight: bold;
+      margin: 12px 0;
+    }
+    .price-old {
+      text-decoration: line-through;
+      opacity: 0.7;
+      font-size: 24px;
+      margin-right: 8px;
+    }
+    @media (max-width: 600px) {
+      .stats-grid { gap: 10px; }
+      .stat-card { padding: 15px; }
+      .stat-value { font-size: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="installBanner" class="install-banner">
+    <div>📱 Install this app on your phone!</div>
+    <div style="font-size: 14px; margin-top: 8px;">Get quick access and use it offline</div>
+    <button id="installBtn">Install App</button>
+  </div>
+  <div id="app"></div>
+  <script>
+    const exercises = {
+      1: ['60 sec Supported Roll Down', '30 sec Wall Crunch', '30 sec Wall Sit'],
+      2: ['60 sec Unilateral Wall Slides', '30 sec Active Calf Stretch', '30 sec Wall Angel'],
+      3: ['30 sec Supported Roll Down', '30 sec Single Leg Swing', '30 sec Wall Crunch', '30 sec Wall Sit'],
+      4: ['60 sec Unilateral Wall Slides', '30 sec Active Calf Stretch', '30 sec Wall Angel'],
+      5: ['30 sec Supported Roll Down', '30 sec Single Leg Swing', '30 sec Wall Crunch', '30 sec Wall Sit'],
+      6: ['45 sec Unilateral Wall Slides', '30 sec Active Calf Stretch', '30 sec Wall Crunch', '45 sec Wall Angel'],
+      7: ['37 sec Supported Roll Down', '30 sec Single Leg Swing', '38 sec Wall Crunch', '37 sec Wall Sit'],
+      8: ['45 sec Unilateral Wall Slides', '35 sec Active Calf Stretch', '45 sec Wall Angel'],
+      9: ['37 sec Supported Roll Down', '30 sec Single Leg Swing', '18 sec Wall Crunch', '37 sec Wall Angel'],
+      10: ['60 sec Unilateral Wall Slides', '35 sec Active Calf Stretch', '60 sec Wall Angel'],
+      11: ['39 sec Supported Roll Down', '18 sec Single Leg Swing', '39 sec Wall Crunch', '39 sec Wall Sit'],
+      12: ['67 sec Unilateral Wall Slides', '38 sec Active Calf Stretch', '38 sec Wall Angel'],
+      13: ['40 sec Supported Roll Down', '30 sec Single Leg Swing', '40 sec Wall Crunch', '38 sec Wall Sit'],
+      14: ['80 sec Unilateral Wall Slides', '38 sec Active Calf Stretch', '30 sec Wall Angel'],
+      15: ['40 sec Supported Roll Down', '30 sec Single Leg Swing', '40 sec Wall Crunch', '38 sec Wall Sit'],
+      16: ['80 sec Unilateral Wall Slides', '38 sec Active Calf Stretch', '80 sec Wall Angel'],
+      17: ['45 sec Supported Roll Down', '30 sec Single Leg Swing', '45 sec Wall Crunch', '28 sec Wall Sit'],
+      18: ['60 sec Unilateral Wall Slides', '30 sec Active Calf Stretch', '80 sec Wall Crunch', '50 sec Wall Angel'],
+      19: ['30 sec Supported Roll Down', '30 sec Single Leg Swing', '30 sec Wall Crunch', '30 sec Wall Sit'],
+      20: ['85 sec Unilateral Wall Slides', '38 sec Active Calf Stretch', '40 sec Wall Angel'],
+      21: ['50 sec Supported Roll Down', '30 sec Single Leg Swing', '50 sec Wall Crunch', '38 sec Wall Sit'],
+      22: ['60 sec Unilateral Wall Slides', '40 sec Active Calf Stretch', '60 sec Wall Angel'],
+      23: ['60 sec Supported Roll Down', '30 sec Single Leg Swing', '60 sec Wall Crunch', '28 sec Wall Sit'],
+      24: ['45 sec Unilateral Wall Slides', '38 sec Active Calf Stretch', '45 sec Wall Angel'],
+      25: ['30 sec Supported Roll Down', '30 sec Single Leg Swing', '30 sec Wall Crunch', '30 sec Wall Sit'],
+      26: ['67 sec Unilateral Wall Slides', '38 sec Active Calf Stretch', '40 sec Wall Angel'],
+      27: ['45 sec Supported Roll Down', '30 sec Single Leg Swing', '30 sec Wall Crunch', '28 sec Wall Sit'],
+      28: ['67 sec Unilateral Wall Slides', '38 sec Active Calf Stretch', '60 sec Wall Angel']
+    };
+    const FREE_DAYS = 7;
+    let state = {completedDays:{},selectedDay:1,currentExercise:0,isWorkoutMode:false,timeRemaining:0,isActive:false,streak:0,isPremium:false};
+    let timer = null;
+    let deferredPrompt;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault(); deferredPrompt = e;
+      document.getElementById('installBanner').classList.add('show');
+    });
+    document.getElementById('installBtn').addEventListener('click', async () => {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt = null;
+        document.getElementById('installBanner').classList.remove('show');
+      }
+    });
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('data:application/javascript;base64,c2VsZi5hZGRFdmVudExpc3RlbmVyKCdpbnN0YWxsJyxldmVudD0+e2V2ZW50LndhaXRVbnRpbChjYWNoZXMub3Blbignd2FsbC1waWxhdGVzLXYxJykudGhlbihjYWNoZT0+Y2FjaGUuYWRkQWxsKFsnLyddKSkpfSk7c2VsZi5hZGRFdmVudExpc3RlbmVyKCdmZXRjaCcsZXZlbnQ9PntldmVudC5yZXNwb25kV2l0aChjYWNoZXMubWF0Y2goZXZlbnQucmVxdWVzdCkudGhlbihyZXNwb25zZT0+cmVzcG9uc2V8fGZldGNoKGV2ZW50LnJlcXVlc3QpKSl9KTs=');
+    }
+    const saved = localStorage.getItem('pilates-progress');
+    if (saved) {
+      const data = JSON.parse(saved);
+      state.completedDays = data.completedDays || {};
+      state.streak = data.streak || 0;
+      state.isPremium = data.isPremium || false;
+    }
+    function saveProgress() {
+      localStorage.setItem('pilates-progress', JSON.stringify(state));
+    }
+    function calculateStreak() {
+      let streak = 0;
+      for (let i = 28; i >= 1; i--) {
+        if (state.completedDays[i]) streak++; else break;
+      }
+      return streak;
+    }
+    function isDayLocked(day) { return day > FREE_DAYS && !state.isPremium; }
+    function showUpgradeModal() {
+      const modal = document.createElement('div');
+      modal.className = 'modal-overlay';
+      modal.innerHTML = `<div class="modal"><h2>🔒 Unlock Full Access</h2><p style="color:#666;margin-bottom:20px;">Get unlimited access to all 28 days plus bonus features!</p><div style="background:#f9fafb;padding:20px;border-radius:12px;margin-bottom:20px;"><h3 style="font-size:18px;margin-bottom:12px;">Premium Includes:</h3><ul style="list-style:none;padding:0;"><li style="padding:8px 0;padding-left:24px;position:relative;"><span style="position:absolute;left:0;">✓</span> All 28 days unlocked</li><li style="padding:8px 0;padding-left:24px;position:relative;"><span style="position:absolute;left:0;">✓</span> Advanced workout programs</li><li style="padding:8px 0;padding-left:24px;position:relative;"><span style="position:absolute;left:0;">✓</span> Progress tracking & exports</li><li style="padding:8px 0;padding-left:24px;position:relative;"><span style="position:absolute;left:0;">✓</span> Lifetime access - no subscription</li><li style="padding:8px 0;padding-left:24px;position:relative;"><span style="position:absolute;left:0;">✓</span> Priority support</li></ul></div><div style="text-align:center;margin-bottom:20px;"><div style="font-size:14px;color:#666;">Limited Time Offer</div><div style="font-size:32px;font-weight:bold;color:#7c3aed;margin:8px 0;"><span style="text-decoration:line-through;opacity:0.5;font-size:20px;">$29</span> $14.99</div><div style="font-size:12px;color:#22c55e;font-weight:bold;">Save 48% Today!</div></div><button onclick="upgradeToPremium()" style="width:100%;background:linear-gradient(135deg,#7c3aed 0%,#a855f7 100%);color:white;border:none;padding:16px;border-radius:12px;font-size:18px;font-weight:bold;cursor:pointer;margin-bottom:12px;">Upgrade Now - $14.99</button><button onclick="restorePurchase()" style="width:100%;background:transparent;border:2px solid #7c3aed;color:#7c3aed;padding:12px;border-radius:8px;font-size:14px;cursor:pointer;margin-bottom:12px;">Restore Purchase</button><button onclick="closeModal()" style="width:100%;background:#e5e7eb;color:#666;border:none;padding:12px;border-radius:8px;cursor:pointer;">Maybe Later</button></div>`;
+      document.body.appendChild(modal);
+    }
+    function upgradeToPremium() {
+      window.location.href = 'https://sweetztania.gumroad.com/l/huzlwm';
+    }
+    function restorePurchase() {
+      const code = prompt('Enter your purchase code:');
+      if (code === 'DEMO123' || code === 'demo') {
+        state.isPremium = true; saveProgress();
+        alert('Premium access restored! ✓');
+        closeModal(); render();
+      } else { alert('Invalid purchase code.'); }
+    }
+    function closeModal() {
+      const modal = document.querySelector('.modal-overlay');
+      if (modal) modal.remove();
+    }
+    function startTimer() {
+      const exerciseText = exercises[state.selectedDay][state.currentExercise];
+      const seconds = parseInt(exerciseText.match(/\d+/)[0]);
+      state.timeRemaining = seconds; state.isActive = true;
+      timer = setInterval(() => {
+        state.timeRemaining--;
+        if (state.timeRemaining <= 0) {
+          clearInterval(timer); state.isActive = false; render();
+        } else { render(); }
+      }, 1000);
+      render();
+    }
+    function completeDay() {
+      state.completedDays[state.selectedDay] = true;
+      state.streak = calculateStreak();
+      state.isWorkoutMode = false; state.currentExercise = 0;
+      saveProgress(); render();
+    }
+    function render() {
+      const app = document.getElementById('app');
+      const totalCompleted = Object.keys(state.completedDays).length;
+      const progress = (totalCompleted / 28) * 100;
+      if (state.isWorkoutMode) {
+        const dayExercises = exercises[state.selectedDay];
+        const currentEx = dayExercises[state.currentExercise];
+        app.innerHTML = `<div class="workout-container"><div class="workout-header"><h2>Day ${state.selectedDay}</h2><button class="close-btn" onclick="state.isWorkoutMode=false;state.currentExercise=0;clearInterval(timer);render()">✕</button></div><div><div style="font-size:14px;color:#666;margin-bottom:8px;">Exercise ${state.currentExercise + 1} of ${dayExercises.length}</div><div class="progress-bar"><div class="progress-fill" style="width:${(state.currentExercise / dayExercises.length) * 100}%"></div></div></div><div class="exercise-display"><h3>${currentEx}</h3>${state.timeRemaining > 0 ? `<div class="timer">${state.timeRemaining}s</div>` : ''}${!state.isActive && state.timeRemaining === 0 ? `<button class="start-btn" onclick="startTimer()">▶ Start Exercise</button>${state.currentExercise === dayExercises.length - 1 ? `<button class="complete-btn" onclick="completeDay()">🏆 Complete Day ${state.selectedDay}</button>` : ''}` : ''}</div><div class="exercise-list">${dayExercises.map((ex, idx) => `<div class="exercise-item ${idx === state.currentExercise ? 'current' : idx < state.currentExercise ? 'completed' : ''}"><span style="font-size:20px;">${idx < state.currentExercise ? '✓' : '○'}</span><span>${ex}</span></div>`).join('')}</div></div>`;
+      } else {
+        app.innerHTML = `<div class="app-container">${!state.isPremium ? `<div class="upgrade-card"><h3>🔓 Unlock All 28 Days</h3><p style="font-size:14px;margin:8px 0;">Try 7 days free, then upgrade for full access!</p><div class="price"><span class="price-old">$29</span>$14.99</div><button class="upgrade-btn" onclick="showUpgradeModal()">Upgrade to Premium</button></div>` : ''}<div class="header"><h1>Wall Pilates Challenge${state.isPremium ? '<span class="premium-badge">PREMIUM</span>' : ''}</h1><p>28 Day Challenge</p></div><div class="stats-grid"><div class="stat-card"><div class="stat-icon">🏆</div><div class="stat-value">${totalCompleted}</div><div class="stat-label">Days Completed</div></div><div class="stat-card"><div class="stat-icon">🔥</div><div class="stat-value">${state.streak}</div><div class="stat-label">Day Streak</div></div><div class="stat-card"><div class="stat-icon">📅</div><div class="stat-value">${Math.round(progress)}%</div><div class="stat-label">Progress</div></div></div><div class="calendar-section"><h2>Your Challenge</h2><div class="calendar-grid">${Array.from({length: 28}, (_, i) => {
+          const day = i + 1; const isCompleted = state.completedDays[day]; const locked = isDayLocked(day);
+          return `<button class="day-btn ${state.selectedDay === day ? 'selected' : ''} ${isCompleted ? 'completed' : ''} ${locked ? 'locked' : ''}" onclick="${locked ? 'showUpgradeModal()' : `state.selectedDay = ${day}; render()`}">${day}</button>`;
+        }).join('')}</div></div><div class="day-details"><div class="day-header"><h2>Day ${state.selectedDay}${isDayLocked(state.selectedDay) ? ' <span class="premium-badge">PREMIUM</span>' : ''}</h2>${state.completedDays[state.selectedDay] ? '<span class="completed-badge">✓ Completed</span>' : ''}</div><div class="exercise-preview">${exercises[state.selectedDay].map((ex, idx) => `<div class="preview-item"><div class="preview-number">${idx + 1}</div><span>${ex}</span></div>`).join('')}</div>${!state.completedDays[state.selectedDay] ? `<button class="start-day-btn ${isDayLocked(state.selectedDay) ? 'locked' : ''}" onclick="${isDayLocked(state.selectedDay) ? 'showUpgradeModal()' : 'state.isWorkoutMode = true; state.currentExercise = 0; render()'}">▶ Start Day ${state.selectedDay}</button>` : ''}</div></div>`;
+      }
+    }
+    render();
+  </script>
+</body>
+</html>
